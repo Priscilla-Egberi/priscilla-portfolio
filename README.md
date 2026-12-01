@@ -122,3 +122,43 @@ priscilla-portfolio/
 - [ ] Replace the temporary graphics images when your final designs are ready.
 - [ ] Replace the AI video and poster if you want to feature a different video.
 - [ ] Review all project titles and descriptions for accuracy.
+
+---
+
+# Portfolio Admin Dashboard (new)
+
+The project now includes a private admin area at **`/admin`**. It uses the existing React + Vite application and Supabase for authentication, PostgreSQL data and media storage. The public portfolio reads published projects and editable profile content from Supabase when configured; without Supabase credentials, the original sample portfolio remains visible.
+
+## 1. Create your Supabase project
+
+1. Create a project at [Supabase](https://supabase.com/).
+2. In Project Settings → API, copy the Project URL and the publishable key (or legacy `anon` key).
+3. In Supabase → SQL Editor, open `supabase/schema.sql` from this project, paste the complete contents and run it. This creates the `projects` and `portfolio_settings` tables, row-level security policies and the public `portfolio-media` storage bucket.
+4. In Supabase → Authentication → Users, create your administrator user with your own email and a strong password. Keep public sign-ups disabled; create the one administrator yourself.
+
+## 2. Configure the local project
+
+1. Copy `.env.example` to `.env.local`.
+2. Replace the example values with your Supabase Project URL and publishable/anon key.
+3. Run `npm install` and `npm run dev`.
+4. Visit `http://localhost:5173/admin` and sign in with the administrator credentials you created in Supabase.
+
+The publishable/anon key is intended to be used in the browser. **Never put a Supabase service-role key in this frontend or commit `.env.local` to GitHub.** Database row-level security is what protects administrator operations.
+
+## 3. Deploy to Vercel
+
+Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` under Vercel → Project → Settings → Environment Variables, then redeploy. The admin URL will be `https://your-domain.vercel.app/admin`.
+
+## 4. What the dashboard currently manages
+
+- Projects: title, category, description, project URL, technologies, cover image, image/video media, featured state, and published/draft state.
+- Profile: name, hero greeting/headline/introduction, availability label, contact email, social URLs, portrait, and the three reasons section.
+- Overview: project, published and draft counts.
+
+Only published projects are shown on the public portfolio. Drafts remain available in the admin dashboard. Existing starter project cards remain as a fallback until the Supabase connection is configured.
+
+## Notes
+
+- Media uploads are limited by the configured 50 MB storage bucket limit and accepted MIME types in `supabase/schema.sql`.
+- This first implementation uses a single administrator account. The account is created in Supabase, not through a public registration form.
+- After running the SQL and adding environment variables, test login, upload, publish and public display before treating the dashboard as production-ready.

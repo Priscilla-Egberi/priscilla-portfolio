@@ -12,3 +12,4 @@
 .portrait-placeholder:before{content:none!important;display:none!important}
 .portrait-initials,.portrait-caption{display:none!important}
 .portrait-photo{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;z-index:5;border-radius:inherit;opacity:1}
+.project-cover{width:100%;height:100%;object-fit:cover;display:block}
