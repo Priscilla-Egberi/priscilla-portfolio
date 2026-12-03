@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { ArrowDown, ArrowUpRight, ArrowRight, Code2, Palette, CalendarCheck, Lightbulb, Layers3, Sparkles, Menu, X, Mail, Linkedin, Github, Instagram, ExternalLink } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, ArrowRight, Code2, Palette, CalendarCheck, Lightbulb, Layers3, Sparkles, Menu, X, Mail, Linkedin, Github, Instagram, ExternalLink, Clapperboard, Braces, Atom, Zap, Database, Cloud, Network, PenTool } from 'lucide-react';
 import './styles.css';
 import Admin from './admin/Admin';
 import { listProjects, getSettings, isSupabaseConfigured } from './lib/supabase';
@@ -25,6 +25,24 @@ const defaultReasons = [
   { eyebrow: '02 / CREATE', title: 'Creativity meets technology.', description: 'I bring together web development, graphic design and AI-powered content to create engaging digital experiences.' },
   { eyebrow: '03 / DELIVER', title: 'I value thoughtful execution.', description: "I'm attentive to details, open to learning and intentional about clear communication and organized work." },
 ];
+const services = [
+  { icon: Code2, tone: 'violet', title: 'Web Development', description: 'Responsive, fast websites and web apps, from portfolios and business sites to custom tools like CV Studio.', tags: ['Websites', 'Web apps'] },
+  { icon: PenTool, tone: 'peach', title: 'Graphic & Logo Design', description: 'Logos, business cards and promotional flyers that give a brand a clear, memorable look.', tags: ['Logos', 'Flyers', 'Stationery'] },
+  { icon: Clapperboard, tone: 'mint', title: 'AI Video Production', description: 'AI-assisted animated scenes and short videos that tell your story in an engaging way.', tags: ['AI video', 'Short scenes'] },
+  { icon: CalendarCheck, tone: 'sky', title: 'Digital Assistance', description: 'Email and calendar management, plus organised workspaces that keep tasks and schedules on track.', tags: ['Email', 'Calendar', 'Organisation'] },
+];
+// Edit this list to match the tools you actually use. `icon` is any lucide-react icon imported above.
+const tech = [
+  { icon: Code2, name: 'HTML & CSS', type: 'Web' },
+  { icon: Braces, name: 'JavaScript', type: 'Web' },
+  { icon: Atom, name: 'React', type: 'Web' },
+  { icon: Zap, name: 'Vite', type: 'Tooling' },
+  { icon: Database, name: 'Supabase', type: 'Backend' },
+  { icon: Cloud, name: 'Vercel', type: 'Hosting' },
+  { icon: Palette, name: 'Graphic design', type: 'Design' },
+  { icon: Network, name: 'Networking', type: 'IT' },
+];
+const softSkills = ['Problem solving', 'Attention to detail', 'Clear communication', 'Fast learner', 'Organised', 'Creative thinking', 'Computer engineering', 'Network security mindset'];
 const skills = ['Web development', 'Graphic design', 'AI video', 'Digital assistance', 'Logo & brand design', 'Problem solving'];
 
 /* ---------- motion helpers ---------- */
@@ -118,7 +136,7 @@ function App() {
   const [filter, setFilter] = useState('All'); const [mobileOpen, setMobileOpen] = useState(false); const [selected, setSelected] = useState(null);
   const [projects, setProjects] = useState(starterProjects); const [profile, setProfile] = useState(null);
   const heroRef = useRef(null); useSpotlight(heroRef);
-  const { progress, scrolled, active } = useScrollState(['home', 'reasons', 'work', 'contact']);
+  const { progress, scrolled, active } = useScrollState(['home', 'reasons', 'services', 'skills', 'work', 'contact']);
   useEffect(() => { if (isSupabaseConfigured) { Promise.all([listProjects(), getSettings()]).then(([rows, settings]) => { setProjects((rows || []).filter(p => p.published)); setProfile(settings); }).catch(() => {}); } }, []);
   useEffect(() => { document.body.style.overflow = selected || mobileOpen ? 'hidden' : ''; const k = e => e.key === 'Escape' && (setSelected(null), setMobileOpen(false)); window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); }, [selected, mobileOpen]);
   const categories = ['All', ...new Set(projects.map(p => p.category).filter(Boolean))];
@@ -126,7 +144,7 @@ function App() {
   const closeMenu = () => setMobileOpen(false);
   const email = profile?.email || 'YOUR_EMAIL@example.com';
   const reasons = profile?.reasons_json?.length ? profile.reasons_json : defaultReasons;
-  const links = [['home', 'Home'], ['reasons', 'Why me'], ['work', 'My work']];
+  const links = [['home', 'Home'], ['reasons', 'Why me'], ['services', 'Services'], ['skills', 'Skills'], ['work', 'My work']];
 
   return <>
     <div className="progress" style={{ transform: `scaleX(${progress})` }}/>
@@ -179,6 +197,37 @@ function App() {
               <div className="big-num">0{i + 1}</div>
               <h3>{r.title}</h3><p>{r.description}</p>
             </Reveal>)}
+          </div>
+        </div>
+      </section>
+
+      <section className="services section-pad" id="services">
+        <div className="wrap">
+          <div className="work-heading">
+            <Reveal className="section-heading"><p className="kicker">What I do</p><h2>Services <em>I offer.</em></h2><p>Practical, creative help for people and businesses getting started or growing online.</p></Reveal>
+            <Reveal delay={150}><a className="text-link" href="#contact">Start a project <ArrowRight size={16}/></a></Reveal>
+          </div>
+          <div className="service-grid">
+            {services.map((sv, i) => { const Icon = sv.icon; return <Reveal key={sv.title} delay={i * 100} as="a" href="#contact" className={`service-card tone-${sv.tone}`}>
+              <span className="service-icon"><Icon/></span>
+              <span className="service-no">0{i + 1}</span>
+              <h3>{sv.title}</h3>
+              <p>{sv.description}</p>
+              <div className="service-tags">{sv.tags.map(t => <small key={t}>{t}</small>)}</div>
+              <span className="service-arrow"><ArrowUpRight size={18}/></span>
+            </Reveal>; })}
+          </div>
+        </div>
+      </section>
+
+      <section className="skills section-pad" id="skills">
+        <div className="wrap">
+          <Reveal className="section-heading"><p className="kicker">Tools &amp; skills</p><h2>Technologies <em>I use.</em></h2><p>The tools I build with, and the strengths I bring to every project.</p></Reveal>
+          <div className="tech-panel">
+            <div className="tech-grid">
+              {tech.map((t, i) => { const Icon = t.icon; return <Reveal key={t.name} delay={i * 70} className="tech-tile"><span><Icon/></span><div><b>{t.name}</b><small>{t.type}</small></div></Reveal>; })}
+            </div>
+            <Reveal className="skill-chips" delay={200}>{softSkills.map(k => <span key={k}>{k}</span>)}</Reveal>
           </div>
         </div>
       </section>
