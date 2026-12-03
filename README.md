@@ -1,5 +1,7 @@
 # Priscilla Egberi — Portfolio Website
 
+> **Redesign (Dec 2026):** new violet/cream editorial look with scroll-reveal, animated headline, floating portrait, skills marquee, tilt cards and a progress bar. Only `src/main.jsx` and `src/styles.css` changed; the Supabase admin, data and assets are untouched. Colours live at the top of `src/styles.css` (`:root`).
+
 A responsive React + Vite portfolio. This README explains where to put your own images, contact details and links.
 
 ## 1. Run the website
